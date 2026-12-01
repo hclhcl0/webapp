@@ -4605,5 +4605,27 @@ export const MIGRATION_STATEMENTS = [
       ALTER TABLE "site_settings" ALTER COLUMN "header_hotline_action_link" DROP DEFAULT;
     EXCEPTION WHEN undefined_column OR undefined_table THEN null;
     END $$;
+  `,
+
+  // ====================================================
+  // BATCH: Add multi-hotline items table for site_settings
+  // ====================================================
+  `
+    CREATE SEQUENCE IF NOT EXISTS "public"."site_settings_header_hotline_items_id_seq";
+    CREATE TABLE IF NOT EXISTS "site_settings_header_hotline_items" (
+      "_order" integer NOT NULL,
+      "_parent_id" integer NOT NULL,
+      "id" varchar PRIMARY KEY NOT NULL DEFAULT nextval('public.site_settings_header_hotline_items_id_seq'::regclass),
+      "label" varchar,
+      "phone" varchar
+    );
+    CREATE INDEX IF NOT EXISTS "site_settings_header_hotline_items_order_idx" ON "site_settings_header_hotline_items" USING btree ("_order");
+    CREATE INDEX IF NOT EXISTS "site_settings_header_hotline_items_parent_id_idx" ON "site_settings_header_hotline_items" USING btree ("_parent_id");
+    DO $$ BEGIN
+      ALTER TABLE "site_settings_header_hotline_items"
+        ADD CONSTRAINT "site_settings_header_hotline_items_parent_id_fk"
+        FOREIGN KEY ("_parent_id") REFERENCES "public"."site_settings"("id") ON DELETE cascade ON UPDATE no action;
+    EXCEPTION WHEN duplicate_object THEN null;
+    END $$;
   `
 ];

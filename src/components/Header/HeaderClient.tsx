@@ -27,6 +27,11 @@ interface SearchConfig {
   style: string;
   width: number;
 }
+interface HotlineItem {
+  id?: string;
+  label?: string;
+  phone: string;
+}
 interface Props {
   menuItems: MenuItem[];
   menuPosition: string;
@@ -36,12 +41,13 @@ interface Props {
   searchConfig: SearchConfig;
   hotlinePosition: string;
   siteName: string;
-  phone: string;
+  phone?: string;
+  hotlines?: HotlineItem[];
   actionLink: string;
   socials: { fb?: string; tw?: string; yt?: string; ig?: string; zalo?: string; miniapp?: string; };
 }
 
-export const HeaderClient = ({ menuItems, menuPosition, navStyle = 'white', logoUrl, logoConfig, searchConfig, hotlinePosition, siteName, phone, actionLink, socials }: Props) => {
+export const HeaderClient = ({ menuItems, menuPosition, navStyle = 'white', logoUrl, logoConfig, searchConfig, hotlinePosition, siteName, phone = '', hotlines = [], actionLink, socials }: Props) => {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -145,13 +151,23 @@ export const HeaderClient = ({ menuItems, menuPosition, navStyle = 'white', logo
   const resolveUrl = (item: { url?: string; presetUrl?: string }) => item.presetUrl || item.url || '';
 
   const trimmedPhone = (phone || '').trim();
+  const activeHotlines: HotlineItem[] = (
+    hotlines && hotlines.length > 0
+      ? hotlines
+      : trimmedPhone
+        ? [{ label: '', phone: trimmedPhone }]
+        : []
+  )
+    .map((h) => ({ ...h, label: (h.label || '').trim(), phone: (h.phone || '').trim() }))
+    .filter((h) => h.phone.length > 0);
+  const hasAnyLabel = activeHotlines.some((h) => Boolean(h.label));
   const hasHotlineSearch = searchConfig.position === 'hotline';
 
   const renderHotlineBar = () => {
-    if (!hasHotlineSearch && !trimmedPhone) return null;
+    if (!hasHotlineSearch && activeHotlines.length === 0) return null;
     return (
       <div className={styles.trendingBar}>
-        <div className="container flex justify-between items-center">
+        <div className="container flex flex-wrap justify-between items-center gap-3">
           {hasHotlineSearch ? (
             searchConfig.style === 'inline' ? (
               <div className={styles.searchBarForm}>
@@ -176,10 +192,17 @@ export const HeaderClient = ({ menuItems, menuPosition, navStyle = 'white', logo
           ) : (
             <div />
           )}
-          {trimmedPhone && (
+          {activeHotlines.length > 0 && (
             <div className={styles.hotlineActions}>
-              <span className={styles.hotlineLabel}>SỐ ĐIỆN THOẠI TỔNG ĐÀI</span>
-              <a href={`tel:${trimmedPhone.replace(/\s+/g, '')}`} className={styles.hotlineNumber}>{trimmedPhone}</a>
+              {!hasAnyLabel && <span className={styles.hotlineLabel}>SỐ ĐIỆN THOẠI TỔNG ĐÀI</span>}
+              {activeHotlines.map((item, idx) => (
+                <div key={item.id || idx} className={styles.hotlineItem}>
+                  {item.label && <span className={styles.hotlineItemLabel}>{item.label}:</span>}
+                  <a href={`tel:${item.phone.replace(/\s+/g, '')}`} className={styles.hotlineNumber}>
+                    {item.phone}
+                  </a>
+                </div>
+              ))}
             </div>
           )}
         </div>
@@ -192,7 +215,7 @@ export const HeaderClient = ({ menuItems, menuPosition, navStyle = 'white', logo
       {hotlinePosition === 'very-top' && renderHotlineBar()}
       {/* Top Bar */}
       <div className={styles.topBar}>
-        <div className="container flex justify-between items-center">
+        <div className="container flex flex-wrap justify-between items-center gap-y-1">
           <div className={styles.socials}>
             {socials.fb && <Link href={socials.fb} target="_blank" aria-label="Facebook"><FaFacebook size={16} /></Link>}
             {socials.tw && <Link href={socials.tw} target="_blank" aria-label="Twitter"><FaTwitter size={16} /></Link>}
@@ -201,7 +224,7 @@ export const HeaderClient = ({ menuItems, menuPosition, navStyle = 'white', logo
             {socials.zalo && <Link href={socials.zalo} target="_blank" aria-label="Zalo OA" style={{ fontSize: '11px', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '3px' }}><span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '16px', height: '16px', backgroundColor: 'currentColor', color: 'white', borderRadius: '50%' }}>Z</span></Link>}
             {socials.miniapp && <Link href={socials.miniapp} target="_blank" aria-label="Mini App" style={{ fontSize: '12px', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '3px' }}>Mini App</Link>}
           </div>
-          <div className={styles.authLinks} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+          <div className={styles.authLinks} style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.4rem 0.75rem' }}>
             {searchConfig.position === 'topbar' && (
               searchConfig.style === 'inline' ? (
                 <div className={styles.topbarSearchForm}>
@@ -221,11 +244,28 @@ export const HeaderClient = ({ menuItems, menuPosition, navStyle = 'white', logo
                 </button>
               )
             )}
-            {/* Render Hotline in Top Bar next to Auth Links if hotlinePosition is 'topbar' */}
-            {hotlinePosition === 'topbar' && trimmedPhone && (
-              <div className={styles.topbarHotline} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', borderLeft: '1px solid rgba(255, 255, 255, 0.25)', paddingLeft: '0.75rem' }}>
-                <span className={styles.topbarHotlineLabel} style={{ fontSize: '0.7rem', fontWeight: 600, opacity: 0.85 }}>TỔNG ĐÀI:</span>
-                <a href={`tel:${trimmedPhone.replace(/\s+/g, '')}`} className={styles.topbarHotlineNumber} style={{ backgroundColor: '#ef4444', color: '#fff', padding: '0.1rem 0.4rem', borderRadius: '4px', fontWeight: 'bold', fontSize: '0.75rem' }}>{trimmedPhone}</a>
+            {/* Render Hotlines in Top Bar next to Auth Links if hotlinePosition is 'topbar' */}
+            {hotlinePosition === 'topbar' && activeHotlines.length > 0 && (
+              <div className={styles.topbarHotline} style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.35rem 0.65rem', borderLeft: '1px solid rgba(255, 255, 255, 0.25)', paddingLeft: '0.75rem' }}>
+                {!hasAnyLabel && (
+                  <span className={styles.topbarHotlineLabel} style={{ fontSize: '0.7rem', fontWeight: 600, opacity: 0.85 }}>TỔNG ĐÀI:</span>
+                )}
+                {activeHotlines.map((item, idx) => (
+                  <div key={item.id || idx} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                    {item.label && (
+                      <span className={styles.topbarHotlineLabel} style={{ fontSize: '0.7rem', fontWeight: 600, opacity: 0.9 }}>
+                        {item.label}:
+                      </span>
+                    )}
+                    <a
+                      href={`tel:${item.phone.replace(/\s+/g, '')}`}
+                      className={styles.topbarHotlineNumber}
+                      style={{ backgroundColor: '#ef4444', color: '#fff', padding: '0.1rem 0.45rem', borderRadius: '4px', fontWeight: 'bold', fontSize: '0.75rem', whiteSpace: 'nowrap' }}
+                    >
+                      {item.phone}
+                    </a>
+                  </div>
+                ))}
               </div>
             )}
             <Link href="/admin" className="flex items-center gap-1.5" style={{ fontSize: '0.65rem', opacity: 0.9, borderLeft: '1px solid rgba(255, 255, 255, 0.25)', paddingLeft: '0.75rem' }}>

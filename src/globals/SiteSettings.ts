@@ -349,25 +349,58 @@ export const SiteSettings: GlobalConfig = {
               label: 'Đường dây nóng (Hotline Bar)',
               fields: [
                 {
-                  type: 'row',
+                  name: 'items',
+                  type: 'array',
+                  label: 'Danh sách số Đường dây nóng',
+                  labels: {
+                    singular: 'Đường dây nóng',
+                    plural: 'Các đường dây nóng',
+                  },
+                  admin: {
+                    description: 'Thêm một hoặc nhiều số đường dây nóng (kéo thả để sắp xếp thứ tự). Để trống danh sách nếu không muốn hiển thị trên Header.',
+                  },
                   fields: [
                     {
-                      name: 'phone',
-                      type: 'text',
-                      label: 'Số điện thoại',
-                      admin: {
-                        placeholder: 'Để trống nếu không hiển thị tổng đài',
-                      },
+                      type: 'row',
+                      fields: [
+                        {
+                          name: 'label',
+                          type: 'text',
+                          label: 'Tên / Bộ phận (tùy chọn)',
+                          admin: {
+                            width: '50%',
+                            placeholder: 'VD: Tiêm chủng, Xét nghiệm, Cấp cứu...',
+                          },
+                        },
+                        {
+                          name: 'phone',
+                          type: 'text',
+                          required: true,
+                          label: 'Số điện thoại',
+                          admin: {
+                            width: '50%',
+                            placeholder: 'VD: 0236 3890 407',
+                          },
+                        },
+                      ],
                     },
-                    {
-                      name: 'actionLink',
-                      type: 'text',
-                      label: 'Link Nút "Đặt câu hỏi"',
-                      admin: {
-                        placeholder: 'Để trống nếu không sử dụng',
-                      },
-                    },
-                  ]
+                  ],
+                },
+                {
+                  name: 'phone',
+                  type: 'text',
+                  label: 'Số điện thoại (cũ)',
+                  admin: {
+                    hidden: true,
+                  },
+                },
+                {
+                  name: 'actionLink',
+                  type: 'text',
+                  label: 'Link Nút "Đặt câu hỏi"',
+                  admin: {
+                    hidden: true,
+                  },
                 },
                 {
                   name: 'position',

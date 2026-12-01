@@ -31,6 +31,7 @@ export const Header = async () => {
   let fb: any, tw: any, yt: any, ig: any, zalo: any, miniapp: any;
   let phone = '';
   let actionLink = '';
+  let hotlines: Array<{ id?: string; label?: string; phone: string }> = [];
   let hotlinePosition = 'below-nav';
   let logoUrl = '/logo.png';
   let siteName = 'CDC Đà Nẵng';
@@ -65,7 +66,19 @@ export const Header = async () => {
     ig = headerData.socialLinks?.instagram;
     zalo = headerData.socialLinks?.zalo;
     miniapp = headerData.socialLinks?.miniapp;
-    phone = (headerData.hotline?.phone || '').trim();
+    const rawItems = Array.isArray(headerData.hotline?.items) ? headerData.hotline.items : [];
+    hotlines = rawItems
+      .filter((item: any) => typeof item?.phone === 'string' && item.phone.trim().length > 0)
+      .map((item: any) => ({
+        id: item.id,
+        label: typeof item.label === 'string' ? item.label.trim() : '',
+        phone: item.phone.trim(),
+      }));
+    const legacyPhone = typeof headerData.hotline?.phone === 'string' ? headerData.hotline.phone.trim() : '';
+    if (hotlines.length === 0 && legacyPhone) {
+      hotlines = [{ label: '', phone: legacyPhone }];
+    }
+    phone = hotlines[0]?.phone || '';
     actionLink = (headerData.hotline?.actionLink || '').trim();
     hotlinePosition = headerData.hotline?.position || 'below-nav';
     logoUrl = (headerData.logo as any)?.url || '/logo.png';
@@ -85,6 +98,7 @@ export const Header = async () => {
       hotlinePosition={hotlinePosition}
       siteName={siteName}
       phone={phone}
+      hotlines={hotlines}
       actionLink={actionLink}
       socials={{ fb, tw, yt, ig, zalo, miniapp }}
     />
