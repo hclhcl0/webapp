@@ -49,17 +49,17 @@ const COLOR_STYLES: Record<string, { bg: string; titleColor: string }> = {
 function renderBranchIcon(icon?: string) {
   switch (icon) {
     case 'syringe':
-      return <Syringe size={22} />;
+      return <Syringe size={16} />;
     case 'reproductive':
-      return <HeartPulse size={22} />;
+      return <HeartPulse size={16} />;
     case 'stethoscope':
-      return <Stethoscope size={22} />;
+      return <Stethoscope size={16} />;
     case 'hospital':
-      return <Building2 size={22} />;
+      return <Building2 size={16} />;
     case 'bug':
-      return <ShieldCheck size={22} />;
+      return <ShieldCheck size={16} />;
     default:
-      return <Phone size={20} />;
+      return <Phone size={15} />;
   }
 }
 
@@ -121,19 +121,19 @@ export function FloatingHotlineWidget({ config }: { config?: FloatingHotlineConf
               onClick={() => setOpen(false)}
               aria-label="Đóng bảng tổng đài"
             >
-              <X size={18} />
+              <X size={14} />
             </button>
 
             <div className={styles.headerTop}>
               <div className={styles.headerBadge}>
-                <Headset size={26} />
+                <Headset size={17} />
               </div>
               <h3 className={styles.headerTitle}>{cardTitle}</h3>
             </div>
 
             {config.workingHours?.trim() && (
               <div className={styles.workingHours}>
-                <Clock size={15} style={{ flexShrink: 0, marginTop: '1px' }} />
+                <Clock size={12} style={{ flexShrink: 0, marginTop: '1px' }} />
                 <span>{config.workingHours.trim()}</span>
               </div>
             )}
@@ -148,7 +148,7 @@ export function FloatingHotlineWidget({ config }: { config?: FloatingHotlineConf
                 title={`Gọi tổng đài ${mainPhone}`}
               >
                 <span className={styles.mainPhoneIcon}>
-                  <PhoneCall size={18} />
+                  <PhoneCall size={13} />
                 </span>
                 <span className={styles.mainPhoneText}>{mainPhone}</span>
               </a>
@@ -213,7 +213,7 @@ export function FloatingHotlineWidget({ config }: { config?: FloatingHotlineConf
       >
         <span className={styles.fabIconCircle}>
           <span className={styles.fabPulse} />
-          {open ? <X size={18} /> : <PhoneCall size={17} />}
+          {open ? <X size={14} /> : <PhoneCall size={13} />}
         </span>
         <span className={styles.fabTextCol}>
           <span className={styles.fabSub}>{fabLabel}</span>
