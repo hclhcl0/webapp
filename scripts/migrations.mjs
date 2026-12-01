@@ -4627,5 +4627,85 @@ export const MIGRATION_STATEMENTS = [
         FOREIGN KEY ("_parent_id") REFERENCES "public"."site_settings"("id") ON DELETE cascade ON UPDATE no action;
     EXCEPTION WHEN duplicate_object THEN null;
     END $$;
+  `,
+
+  // ====================================================
+  // BATCH: Add Floating Hotline Widget columns & items table + initial seed
+  // ====================================================
+  `
+    DO $$ BEGIN
+      CREATE TYPE "public"."enum_site_settings_floating_hotline_position" AS ENUM('bottom-left', 'bottom-right');
+    EXCEPTION WHEN duplicate_object THEN null;
+    END $$;
+
+    DO $$ BEGIN
+      CREATE TYPE "public"."enum_site_settings_floating_hotline_items_icon" AS ENUM('syringe', 'reproductive', 'stethoscope', 'hospital', 'bug', 'phone');
+    EXCEPTION WHEN duplicate_object THEN null;
+    END $$;
+
+    DO $$ BEGIN
+      CREATE TYPE "public"."enum_site_settings_floating_hotline_items_color" AS ENUM('teal', 'pink', 'blue', 'amber', 'emerald', 'red');
+    EXCEPTION WHEN duplicate_object THEN null;
+    END $$;
+
+    ALTER TABLE "site_settings" ADD COLUMN IF NOT EXISTS "floating_hotline_enabled" boolean DEFAULT true;
+    ALTER TABLE "site_settings" ADD COLUMN IF NOT EXISTS "floating_hotline_only_home_page" boolean DEFAULT false;
+    ALTER TABLE "site_settings" ADD COLUMN IF NOT EXISTS "floating_hotline_position" "enum_site_settings_floating_hotline_position" DEFAULT 'bottom-left';
+    ALTER TABLE "site_settings" ADD COLUMN IF NOT EXISTS "floating_hotline_title" varchar DEFAULT 'TỔNG ĐÀI TƯ VẤN';
+    ALTER TABLE "site_settings" ADD COLUMN IF NOT EXISTS "floating_hotline_button_label" varchar DEFAULT 'Tổng đài tư vấn';
+    ALTER TABLE "site_settings" ADD COLUMN IF NOT EXISTS "floating_hotline_main_phone" varchar;
+    ALTER TABLE "site_settings" ADD COLUMN IF NOT EXISTS "floating_hotline_working_hours" varchar;
+
+    CREATE SEQUENCE IF NOT EXISTS "public"."site_settings_floating_hotline_items_id_seq";
+    CREATE TABLE IF NOT EXISTS "site_settings_floating_hotline_items" (
+      "_order" integer NOT NULL,
+      "_parent_id" integer NOT NULL,
+      "id" varchar PRIMARY KEY NOT NULL DEFAULT nextval('public.site_settings_floating_hotline_items_id_seq'::regclass),
+      "icon" "enum_site_settings_floating_hotline_items_icon" DEFAULT 'phone',
+      "color" "enum_site_settings_floating_hotline_items_color" DEFAULT 'teal',
+      "title" varchar,
+      "subtitle" varchar,
+      "phone" varchar,
+      "extension_note" varchar
+    );
+    CREATE INDEX IF NOT EXISTS "site_settings_floating_hotline_items_order_idx" ON "site_settings_floating_hotline_items" USING btree ("_order");
+    CREATE INDEX IF NOT EXISTS "site_settings_floating_hotline_items_parent_id_idx" ON "site_settings_floating_hotline_items" USING btree ("_parent_id");
+    DO $$ BEGIN
+      ALTER TABLE "site_settings_floating_hotline_items"
+        ADD CONSTRAINT "site_settings_floating_hotline_items_parent_id_fk"
+        FOREIGN KEY ("_parent_id") REFERENCES "public"."site_settings"("id") ON DELETE cascade ON UPDATE no action;
+    EXCEPTION WHEN duplicate_object THEN null;
+    END $$;
+
+    DO $$
+    DECLARE
+      v_parent_id integer;
+    BEGIN
+      SELECT id INTO v_parent_id FROM "site_settings" ORDER BY id DESC LIMIT 1;
+      IF v_parent_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM "site_settings_floating_hotline_items" WHERE "_parent_id" = v_parent_id) THEN
+        UPDATE "site_settings"
+        SET
+          "floating_hotline_enabled" = COALESCE("floating_hotline_enabled", true),
+          "floating_hotline_only_home_page" = COALESCE("floating_hotline_only_home_page", false),
+          "floating_hotline_position" = COALESCE("floating_hotline_position", 'bottom-left'),
+          "floating_hotline_title" = COALESCE(NULLIF("floating_hotline_title", ''), 'TỔNG ĐÀI TƯ VẤN'),
+          "floating_hotline_button_label" = COALESCE(NULLIF("floating_hotline_button_label", ''), 'Tổng đài tư vấn'),
+          "floating_hotline_main_phone" = COALESCE("floating_hotline_main_phone", '1900.988.975'),
+          "floating_hotline_working_hours" = COALESCE("floating_hotline_working_hours", 'Hoạt động trong giờ hành chính (không tính Lễ, Tết) - Thứ 7, CN: Buổi sáng')
+        WHERE id = v_parent_id
+          AND "floating_hotline_main_phone" IS NULL;
+
+        IF FOUND THEN
+          INSERT INTO "site_settings_floating_hotline_items"
+            ("_order", "_parent_id", "icon", "color", "title", "subtitle", "phone", "extension_note")
+          VALUES
+            (1, v_parent_id, 'syringe', 'teal', 'Tư vấn tiêm chủng', '', '1900.988.975', 'ấn phím 1 hoặc phím 2'),
+            (2, v_parent_id, 'reproductive', 'pink', 'Tư vấn sức khỏe sinh sản', '', '1900.988.975', 'ấn phím 3'),
+            (3, v_parent_id, 'stethoscope', 'blue', 'Tư vấn điều trị các bệnh giun sán, viêm gan B, C. Tư vấn xử lý các loại côn trùng', '', '0236.3890.414', ''),
+            (4, v_parent_id, 'hospital', 'amber', 'Tư vấn tiêm chủng Cơ sở 2', '(09 Nguyễn Chí Thanh, phường Bàn Thạch)', '02353852786', '');
+        END IF;
+      END IF;
+    EXCEPTION WHEN others THEN null;
+    END $$;
   `
 ];

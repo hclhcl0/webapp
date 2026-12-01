@@ -4,6 +4,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { BackToTop } from "@/components/BackToTop";
 import ChatWidget from "@/components/ChatWidget/ChatWidget";
+import { FloatingHotlineWidget } from "@/components/FloatingHotlineWidget";
 import { SitePopup } from "@/components/SitePopup";
 import PWAInstallPrompt from "@/components/PWAInstallPrompt";
 import Script from "next/script";
@@ -98,6 +99,7 @@ export default async function RootLayout({
 }>) {
   let themeConfig: any = null;
   let popupConfig: any = null;
+  let floatingHotlineConfig: any = null;
   let isDraftMode = false;
   try {
     const { isEnabled } = await draftMode();
@@ -105,6 +107,7 @@ export default async function RootLayout({
     const payload = await getPayload({ config: configPromise });
     const settings = await payload.findGlobal({ slug: 'site-settings', depth: 2 });
     themeConfig = (settings as any)?.themeConfig;
+    floatingHotlineConfig = (settings as any)?.floatingHotline || null;
     const popupSettings: any = await payload.findGlobal({ slug: 'popup-settings', depth: 2 }).catch(() => null);
     popupConfig = (popupSettings && popupSettings.enabled !== undefined) ? popupSettings : (settings as any)?.popup;
   } catch (e) {
@@ -207,6 +210,7 @@ export default async function RootLayout({
         </div>
         
         <BackToTop />
+        <FloatingHotlineWidget config={floatingHotlineConfig} />
         <ChatWidget />
         {!isDraftMode && <SitePopup popupConfig={popupConfig} />}
         <PWAInstallPrompt />

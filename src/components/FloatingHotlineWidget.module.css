@@ -1,0 +1,399 @@
+/* ============================================================
+   Floating Hotline Widget — CDC Đà Nẵng
+   ============================================================ */
+
+.fab {
+  position: fixed;
+  bottom: 26px;
+  left: 26px;
+  z-index: 9995;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px 10px 12px;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(135deg, var(--primary-dark, #0055a7) 0%, var(--primary, #007a8c) 100%);
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow:
+    0 8px 24px rgba(0, 85, 167, 0.35),
+    0 2px 8px rgba(0, 0, 0, 0.14);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  font-family: var(--font-family, system-ui, sans-serif);
+}
+
+.fabRight {
+  left: auto;
+  right: 28px;
+  bottom: 146px;
+}
+
+.fab:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 28px rgba(0, 85, 167, 0.45),
+    0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.fabIconCircle {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ef4444;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+}
+
+.fabPulse {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(239, 68, 68, 0.7);
+  animation: hotlinePulse 2.1s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+@keyframes hotlinePulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.9;
+  }
+  75%, 100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.fabTextCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+  text-align: left;
+}
+
+.fabSub {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.9;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.fabPhone {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   Expanded Vertical Card Panel (matches CDC Poster Card Layout)
+   ============================================================ */
+
+.panel {
+  position: fixed;
+  bottom: 92px;
+  left: 26px;
+  z-index: 9997;
+  width: 390px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 115px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+  box-shadow:
+    0 24px 60px rgba(0, 38, 77, 0.24),
+    0 6px 18px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  overflow: hidden;
+  font-family: var(--font-family, system-ui, sans-serif);
+  animation: cardSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.panelRight {
+  left: auto;
+  right: 28px;
+  bottom: 146px;
+}
+
+@keyframes cardSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cardHeader {
+  position: relative;
+  background: linear-gradient(135deg, var(--primary-dark, #004e98) 0%, var(--primary, #0275d8) 65%, #0ea5e9 100%);
+  padding: 16px 16px 26px;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.closeBtn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.closeBtn:hover {
+  background: rgba(255, 255, 255, 0.32);
+}
+
+.headerTop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-right: 32px;
+}
+
+.headerBadge {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.headerTitle {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.workingHours {
+  margin-top: 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 11.5px;
+  line-height: 1.4;
+  background: rgba(0, 32, 74, 0.28);
+  padding: 7px 10px;
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* Main Featured Number Pill overlapping header & body */
+.mainPhoneWrap {
+  padding: 0 14px;
+  margin-top: -18px;
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+}
+
+.mainPhoneCard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #ffffff;
+  border-radius: 9999px;
+  padding: 8px 16px;
+  box-shadow: 0 8px 20px rgba(0, 62, 128, 0.14);
+  border: 1px solid #dbeafe;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mainPhoneCard:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(0, 62, 128, 0.2);
+}
+
+.mainPhoneIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #16a34a;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mainPhoneText {
+  font-size: 24px;
+  font-weight: 900;
+  color: #dc2626;
+  letter-spacing: 0.03em;
+  line-height: 1;
+}
+
+/* Scrollable Branches List */
+.bodyScroll {
+  padding: 12px 14px 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.branchCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 10px 12px;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+  border: 1px solid rgba(219, 234, 254, 0.9);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.branchCard:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+}
+
+.branchIconRing {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.branchContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.branchTitle {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.branchSubtitle {
+  font-size: 11.5px;
+  color: #475569;
+  line-height: 1.35;
+  margin-top: 2px;
+}
+
+.branchDivider {
+  height: 1px;
+  background: #e2e8f0;
+  margin: 5px 0;
+}
+
+.branchNumberRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.branchPhoneLink {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #dc2626;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+
+.branchPhoneLink:hover {
+  text-decoration: underline;
+  color: #b91c1c;
+}
+
+.branchExtNote {
+  font-size: 12px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.cardFooter {
+  padding: 6px 14px 10px;
+  text-align: center;
+  font-size: 11px;
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .fab {
+    bottom: 18px;
+    left: 14px;
+    padding: 9px 12px 9px 10px;
+    gap: 8px;
+    max-width: calc(100vw - 165px);
+  }
+
+  .fabRight {
+    left: auto;
+    right: 16px;
+    bottom: 132px;
+  }
+
+  .fabIconCircle {
+    width: 30px;
+    height: 30px;
+  }
+
+  .fabSub {
+    font-size: 10px;
+  }
+
+  .fabPhone {
+    font-size: 12.5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .panel {
+    bottom: 76px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-height: 75vh;
+  }
+
+  .panelRight {
+    left: 12px;
+    right: 12px;
+    bottom: 76px;
+  }
+
+  .mainPhoneText {
+    font-size: 21px;
+  }
+}

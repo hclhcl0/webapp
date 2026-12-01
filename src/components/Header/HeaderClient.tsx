@@ -269,7 +269,7 @@ export const HeaderClient = ({ menuItems, menuPosition, navStyle = 'white', logo
               </div>
             )}
             <Link href="/admin" className="flex items-center gap-1.5" style={{ fontSize: '0.65rem', opacity: 0.9, borderLeft: '1px solid rgba(255, 255, 255, 0.25)', paddingLeft: '0.75rem' }}>
-              <LogIn size={12} /> Đăng Nhập / Đăng Ký
+              <LogIn size={12} /> Đăng nhập
             </Link>
           </div>
         </div>

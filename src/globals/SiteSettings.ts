@@ -317,7 +317,7 @@ export const SiteSettings: GlobalConfig = {
                         { label: '⬇ Trong thanh Hotline (Mặc định)', value: 'hotline' },
                         { label: '➡ Trên thanh điều hướng chính (MainMenu)', value: 'navbar' },
                         { label: '➡ Bên phải thanh Menu điều hướng', value: 'menu' },
-                        { label: '➡ Bên phải Đăng nhập/Đăng ký (TopBar)', value: 'topbar' },
+                        { label: '➡ Bên phải Đăng nhập (TopBar)', value: 'topbar' },
                         { label: '❌ Ẩn nút tìm kiếm', value: 'hidden' },
                       ],
                     },
@@ -411,7 +411,7 @@ export const SiteSettings: GlobalConfig = {
                     { label: '⬇ Dưới thanh điều hướng (Mặc định)', value: 'below-nav' },
                     { label: '⬆ Trên thanh điều hướng (Dưới TopBar)', value: 'above-nav' },
                     { label: '🔝 Trên cùng của trang (Trên cả TopBar)', value: 'very-top' },
-                    { label: '➡ Bên phải Đăng nhập/Đăng ký (TopBar)', value: 'topbar' },
+                    { label: '➡ Bên phải Đăng nhập (TopBar)', value: 'topbar' },
                   ],
                 },
               ],
@@ -1288,6 +1288,178 @@ export const SiteSettings: GlobalConfig = {
         },
         // ─────────────────────────────────────────────
           ]
+        },
+
+        // ─────────────────────────────────────────────
+        {
+          label: 'Tổng đài Tư vấn',
+          fields: [
+            {
+              name: 'floatingHotline',
+              type: 'group',
+              label: 'Nút nổi Tổng đài Tư vấn (Floating Widget + Thẻ dọc)',
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    {
+                      name: 'enabled',
+                      type: 'checkbox',
+                      label: 'Bật nút Tổng đài Tư vấn nổi',
+                      defaultValue: true,
+                    },
+                    {
+                      name: 'onlyHomePage',
+                      type: 'checkbox',
+                      label: 'Chỉ hiển thị ở Trang chủ',
+                      defaultValue: false,
+                      admin: {
+                        description: 'Tắt để người dân có thể mở Tổng đài tư vấn ở mọi trang trên website.',
+                      },
+                    },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    {
+                      name: 'position',
+                      type: 'select',
+                      label: 'Vị trí nút nổi',
+                      defaultValue: 'bottom-left',
+                      options: [
+                        { label: '⬅ Góc dưới bên trái (Khuyên dùng — Tránh nút Chat)', value: 'bottom-left' },
+                        { label: '➡ Góc dưới bên phải (Phía trên nút Chat)', value: 'bottom-right' },
+                      ],
+                    },
+                    {
+                      name: 'title',
+                      type: 'text',
+                      label: 'Tiêu đề thẻ dọc',
+                      defaultValue: 'TỔNG ĐÀI TƯ VẤN',
+                    },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    {
+                      name: 'buttonLabel',
+                      type: 'text',
+                      label: 'Chữ hiển thị trên nút nổi',
+                      defaultValue: 'Tổng đài tư vấn',
+                    },
+                    {
+                      name: 'mainPhone',
+                      type: 'text',
+                      label: 'Số tổng đài chính nổi bật',
+                      admin: {
+                        placeholder: 'VD: 1900.988.975 (để trống nếu không cần số chung)',
+                      },
+                    },
+                  ],
+                },
+                {
+                  name: 'workingHours',
+                  type: 'text',
+                  label: 'Thời gian hoạt động',
+                  admin: {
+                    placeholder: 'VD: Hoạt động trong giờ hành chính (không tính Lễ, Tết) - Thứ 7, CN: Buổi sáng',
+                  },
+                },
+                {
+                  name: 'items',
+                  type: 'array',
+                  label: 'Danh sách các đầu mối tư vấn',
+                  labels: {
+                    singular: 'Đầu mối tư vấn',
+                    plural: 'Các đầu mối tư vấn',
+                  },
+                  admin: {
+                    description: 'Mỗi dòng tương ứng một thẻ tư vấn chuyên môn trong bảng dọc khi người dân bấm vào nút nổi.',
+                  },
+                  fields: [
+                    {
+                      type: 'row',
+                      fields: [
+                        {
+                          name: 'icon',
+                          type: 'select',
+                          label: 'Biểu tượng',
+                          defaultValue: 'phone',
+                          options: [
+                            { label: '💉 Tiêm chủng', value: 'syringe' },
+                            { label: '💗 Sức khỏe sinh sản', value: 'reproductive' },
+                            { label: '🩺 Khám & Điều trị bệnh', value: 'stethoscope' },
+                            { label: '🏥 Cơ sở 2 / Đơn vị', value: 'hospital' },
+                            { label: '🛡️ Xử lý côn trùng / Dịch bệnh', value: 'bug' },
+                            { label: '📞 Tổng đài / Khác', value: 'phone' },
+                          ],
+                          admin: { width: '50%' },
+                        },
+                        {
+                          name: 'color',
+                          type: 'select',
+                          label: 'Màu sắc nhận diện',
+                          defaultValue: 'teal',
+                          options: [
+                            { label: 'Xanh ngọc (Teal)', value: 'teal' },
+                            { label: 'Hồng (Pink)', value: 'pink' },
+                            { label: 'Xanh dương (Blue)', value: 'blue' },
+                            { label: 'Cam vàng (Amber)', value: 'amber' },
+                            { label: 'Xanh lá (Emerald)', value: 'emerald' },
+                            { label: 'Đỏ (Red)', value: 'red' },
+                          ],
+                          admin: { width: '50%' },
+                        },
+                      ],
+                    },
+                    {
+                      name: 'title',
+                      type: 'text',
+                      required: true,
+                      label: 'Nội dung / Lĩnh vực tư vấn',
+                      admin: {
+                        placeholder: 'VD: Tư vấn tiêm chủng',
+                      },
+                    },
+                    {
+                      name: 'subtitle',
+                      type: 'text',
+                      label: 'Địa chỉ / Thông tin phụ (tùy chọn)',
+                      admin: {
+                        placeholder: 'VD: (09 Nguyễn Chí Thanh, phường Bàn Thạch)',
+                      },
+                    },
+                    {
+                      type: 'row',
+                      fields: [
+                        {
+                          name: 'phone',
+                          type: 'text',
+                          required: true,
+                          label: 'Số điện thoại',
+                          admin: {
+                            width: '50%',
+                            placeholder: 'VD: 1900.988.975 hoặc 0236.3890.414',
+                          },
+                        },
+                        {
+                          name: 'extensionNote',
+                          type: 'text',
+                          label: 'Hướng dẫn phím / Ghi chú (tùy chọn)',
+                          admin: {
+                            width: '50%',
+                            placeholder: 'VD: ấn phím 1 hoặc phím 2',
+                          },
+                        },
+                      ],
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
         }
 
       ],
