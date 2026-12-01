@@ -4594,5 +4594,16 @@ export const MIGRATION_STATEMENTS = [
       "updated_at" timestamp(3) with time zone DEFAULT now() NOT NULL,
       "created_at" timestamp(3) with time zone DEFAULT now() NOT NULL
     );
+  `,
+
+  // ====================================================
+  // BATCH: Remove default hotline values on site_settings
+  // ====================================================
+  `
+    DO $$ BEGIN
+      ALTER TABLE "site_settings" ALTER COLUMN "header_hotline_phone" DROP DEFAULT;
+      ALTER TABLE "site_settings" ALTER COLUMN "header_hotline_action_link" DROP DEFAULT;
+    EXCEPTION WHEN undefined_column OR undefined_table THEN null;
+    END $$;
   `
 ];

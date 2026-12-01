@@ -355,13 +355,17 @@ export const SiteSettings: GlobalConfig = {
                       name: 'phone',
                       type: 'text',
                       label: 'Số điện thoại',
-                      defaultValue: '0236 3890 407',
+                      admin: {
+                        placeholder: 'Để trống nếu không hiển thị tổng đài',
+                      },
                     },
                     {
                       name: 'actionLink',
                       type: 'text',
                       label: 'Link Nút "Đặt câu hỏi"',
-                      defaultValue: '#',
+                      admin: {
+                        placeholder: 'Để trống nếu không sử dụng',
+                      },
                     },
                   ]
                 },

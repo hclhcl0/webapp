@@ -144,40 +144,48 @@ export const HeaderClient = ({ menuItems, menuPosition, navStyle = 'white', logo
   const isActive = (url?: string) => url && (pathname === url || pathname.startsWith(url + '/'));
   const resolveUrl = (item: { url?: string; presetUrl?: string }) => item.presetUrl || item.url || '';
 
-  const renderHotlineBar = () => (
-    <div className={styles.trendingBar}>
-      <div className="container flex justify-between items-center">
-        {searchConfig.position === 'hotline' ? (
-          searchConfig.style === 'inline' ? (
-            <div className={styles.searchBarForm}>
-              <form action="/search">
-                <input
-                  type="text"
-                  placeholder="Tìm Kiếm"
-                  name="q"
-                  style={{ width: `${searchConfig.width}px` }}
-                />
-                <button type="submit" className="btn btn-primary"><Search size={16}/></button>
-              </form>
-            </div>
+  const trimmedPhone = (phone || '').trim();
+  const hasHotlineSearch = searchConfig.position === 'hotline';
+
+  const renderHotlineBar = () => {
+    if (!hasHotlineSearch && !trimmedPhone) return null;
+    return (
+      <div className={styles.trendingBar}>
+        <div className="container flex justify-between items-center">
+          {hasHotlineSearch ? (
+            searchConfig.style === 'inline' ? (
+              <div className={styles.searchBarForm}>
+                <form action="/search">
+                  <input
+                    type="text"
+                    placeholder="Tìm Kiếm"
+                    name="q"
+                    style={{ width: `${searchConfig.width}px` }}
+                  />
+                  <button type="submit" className="btn btn-primary"><Search size={16}/></button>
+                </form>
+              </div>
+            ) : (
+              <div className={styles.hotlineSearchBtnWrapper}>
+                <button className={styles.searchBtn} onClick={() => setSearchOpen(true)} aria-label="Mở tìm kiếm">
+                  <span style={{ marginRight: '6px', fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-dark)' }}>Tìm Kiếm</span>
+                  <Search size={18} />
+                </button>
+              </div>
+            )
           ) : (
-            <div className={styles.hotlineSearchBtnWrapper}>
-              <button className={styles.searchBtn} onClick={() => setSearchOpen(true)} aria-label="Mở tìm kiếm">
-                <span style={{ marginRight: '6px', fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-dark)' }}>Tìm Kiếm</span>
-                <Search size={18} />
-              </button>
+            <div />
+          )}
+          {trimmedPhone && (
+            <div className={styles.hotlineActions}>
+              <span className={styles.hotlineLabel}>SỐ ĐIỆN THOẠI TỔNG ĐÀI</span>
+              <a href={`tel:${trimmedPhone.replace(/\s+/g, '')}`} className={styles.hotlineNumber}>{trimmedPhone}</a>
             </div>
-          )
-        ) : (
-          <div />
-        )}
-        <div className={styles.hotlineActions}>
-          <span className={styles.hotlineLabel}>SỐ ĐIỆN THOẠI TỔNG ĐÀI</span>
-          <a href={`tel:${phone.replace(/\s+/g, '')}`} className={styles.hotlineNumber}>{phone}</a>
+          )}
         </div>
       </div>
-    </div>
-  );
+    );
+  };
 
   return (
     <header ref={headerRef} className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}>
@@ -214,10 +222,10 @@ export const HeaderClient = ({ menuItems, menuPosition, navStyle = 'white', logo
               )
             )}
             {/* Render Hotline in Top Bar next to Auth Links if hotlinePosition is 'topbar' */}
-            {hotlinePosition === 'topbar' && (
+            {hotlinePosition === 'topbar' && trimmedPhone && (
               <div className={styles.topbarHotline} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', borderLeft: '1px solid rgba(255, 255, 255, 0.25)', paddingLeft: '0.75rem' }}>
                 <span className={styles.topbarHotlineLabel} style={{ fontSize: '0.7rem', fontWeight: 600, opacity: 0.85 }}>TỔNG ĐÀI:</span>
-                <a href={`tel:${phone.replace(/\s+/g, '')}`} className={styles.topbarHotlineNumber} style={{ backgroundColor: '#ef4444', color: '#fff', padding: '0.1rem 0.4rem', borderRadius: '4px', fontWeight: 'bold', fontSize: '0.75rem' }}>{phone}</a>
+                <a href={`tel:${trimmedPhone.replace(/\s+/g, '')}`} className={styles.topbarHotlineNumber} style={{ backgroundColor: '#ef4444', color: '#fff', padding: '0.1rem 0.4rem', borderRadius: '4px', fontWeight: 'bold', fontSize: '0.75rem' }}>{trimmedPhone}</a>
               </div>
             )}
             <Link href="/admin" className="flex items-center gap-1.5" style={{ fontSize: '0.65rem', opacity: 0.9, borderLeft: '1px solid rgba(255, 255, 255, 0.25)', paddingLeft: '0.75rem' }}>

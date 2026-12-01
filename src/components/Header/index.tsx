@@ -29,8 +29,8 @@ export const Header = async () => {
   };
   let searchConfig = { position: 'hotline', style: 'inline', width: 250 };
   let fb: any, tw: any, yt: any, ig: any, zalo: any, miniapp: any;
-  let phone = '0909 408 895';
-  let actionLink = '#';
+  let phone = '';
+  let actionLink = '';
   let hotlinePosition = 'below-nav';
   let logoUrl = '/logo.png';
   let siteName = 'CDC Đà Nẵng';
@@ -65,8 +65,8 @@ export const Header = async () => {
     ig = headerData.socialLinks?.instagram;
     zalo = headerData.socialLinks?.zalo;
     miniapp = headerData.socialLinks?.miniapp;
-    phone = headerData.hotline?.phone || '0909 408 895';
-    actionLink = headerData.hotline?.actionLink || '#';
+    phone = (headerData.hotline?.phone || '').trim();
+    actionLink = (headerData.hotline?.actionLink || '').trim();
     hotlinePosition = headerData.hotline?.position || 'below-nav';
     logoUrl = (headerData.logo as any)?.url || '/logo.png';
     siteName = headerData.siteName || 'CDC Đà Nẵng';
